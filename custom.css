@@ -1,0 +1,357 @@
+/* ============================================================
+   BASE — body transparente para que el fondo fijo sea visible
+   ============================================================ */
+html { background: #0d1109; }
+body { background: transparent !important; }
+
+/* ============================================================
+   FONDO FIJO ANIMADO (secciones de contenido)
+   ============================================================ */
+#fondoSecciones {
+    animation: kenBurnsBg 12s ease-in-out infinite alternate;
+}
+@keyframes kenBurnsBg {
+    0%   { background-size: 100vw auto; background-position: 50% 50%; }
+    100% { background-size: 110vw auto; background-position: 46% 48%; }
+}
+
+/* ============================================================
+   SPLASH PAGE
+   ============================================================ */
+#splash {
+    position: fixed;
+    inset: 0;
+    z-index: 8000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    transition: opacity 1.3s ease-in-out, visibility 1.3s ease-in-out;
+}
+#splash.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+.splash-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+.splash-content {
+    position: relative;
+    z-index: 1;
+    padding: 2rem;
+    max-width: 580px;
+    width: 100%;
+}
+.splash-btn {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    padding: 0.85rem 2.5rem;
+    border-radius: 9999px;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.3s, transform 0.3s;
+}
+.splash-btn-yes {
+    background-color: #6b2030;
+    color: #f0e6d3;
+}
+.splash-btn-yes:hover  { background-color: #8b2a3f; transform: scale(1.05); }
+.splash-btn-no {
+    background-color: rgba(255, 255, 255, 0.10);
+    color: #a8b8a0;
+    border: 1px solid rgba(168, 184, 160, 0.3);
+}
+.splash-btn-no:hover   { background-color: rgba(255,255,255,0.18); transform: scale(1.05); }
+
+/* Animaciones CSS pausadas hasta que el usuario entre */
+.portada-bg,
+.magic-light-overlay,
+#fondoSecciones {
+    animation-play-state: paused;
+}
+body.experience-active .portada-bg,
+body.experience-active .magic-light-overlay,
+body.experience-active #fondoSecciones {
+    animation-play-state: running;
+}
+
+/* ============================================================
+   MODAL (mantenido por compatibilidad)
+   ============================================================ */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+.modal-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+.modal-content {
+    background-color: #f0e6d3;
+    padding: 2.5rem;
+    border-radius: 4px;
+    text-align: center;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+    max-width: 90%;
+    width: 420px;
+    border: 1px solid #c9a96e;
+    transform: translateY(0);
+    transition: transform 0.4s ease-out;
+}
+.modal-overlay.hidden .modal-content {
+    transform: translateY(-40px);
+}
+
+/* ============================================================
+   BOTÓN FLOTANTE DE MÚSICA
+   ============================================================ */
+#musicToggleButton {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #6b2030;
+    color: #f0e6d3;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.8);
+}
+#musicToggleButton:hover {
+    background-color: #8b2a3f;
+    transform: scale(1.08);
+}
+#musicToggleButton.active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+#musicToggleButton.playing {
+    background-color: #c9a96e;
+    color: #0d1109;
+}
+
+/* ============================================================
+   PORTADA — EFECTOS ANIMADOS
+   ============================================================ */
+
+/* Ken Burns sobre la imagen de fondo */
+.portada-bg {
+    transform-origin: center center;
+    animation: kenBurns 12s ease-in-out infinite alternate;
+}
+@keyframes kenBurns {
+    0%   { transform: scale(1.0) translate(0%, 0%); }
+    100% { transform: scale(1.08) translate(-1.5%, -1%); }
+}
+
+/* Luz mágica (zona de árboles luminosos al fondo) */
+.magic-light-overlay {
+    pointer-events: none;
+    z-index: 1;
+    background: radial-gradient(
+        ellipse 42% 36% at 58% 36%,
+        rgba(160, 255, 190, 0.22) 0%,
+        rgba(120, 200, 160, 0.08) 45%,
+        transparent 70%
+    );
+    animation: magicPulse 3s ease-in-out infinite alternate;
+}
+@keyframes magicPulse {
+    0%   { opacity: 0.45; }
+    100% { opacity: 1.0; }
+}
+
+/* Viñeta perimetral */
+.vignette-overlay {
+    pointer-events: none;
+    z-index: 5;
+    background: radial-gradient(
+        ellipse 82% 82% at 50% 50%,
+        transparent 48%,
+        rgba(0, 0, 0, 0.55) 100%
+    );
+}
+
+/* Canvas de agua y partículas */
+#portadaWaterCanvas {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 42%;
+    z-index: 3;
+    pointer-events: none;
+}
+#portadaParticlesCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 4;
+    pointer-events: none;
+}
+
+/* ============================================================
+   SCROLL ARROW
+   ============================================================ */
+@keyframes bounce-scroll {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40%  { transform: translateY(-8px); }
+    60%  { transform: translateY(-4px); }
+}
+.animate-bounce-scroll {
+    animation: bounce-scroll 2s infinite;
+}
+
+/* ============================================================
+   COUNTDOWN BOXES
+   ============================================================ */
+.countdown-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: rgba(13, 17, 9, 0.85);
+    border: 1px solid #c9a96e;
+    padding: 1.5rem;
+    border-radius: 4px;
+    width: 9rem;
+    height: 9rem;
+    justify-content: center;
+}
+.countdown-number {
+    font-family: 'Cinzel', serif;
+    font-size: 3rem;
+    font-weight: 600;
+    color: #c9a96e;
+    line-height: 1;
+}
+.countdown-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: #a8b8a0;
+    margin-top: 0.5rem;
+    text-transform: uppercase;
+}
+
+/* ============================================================
+   SLIDER DE FOTOS — FORMA PAPIRO/PERGAMINO
+   ============================================================ */
+
+
+
+.slider {
+    width: 80%;
+    max-width: 340px;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 3px solid #c9a96e;
+    background-color: #0d1109;
+    aspect-ratio: 3 / 4;
+    box-shadow:
+        0 0 0 6px rgba(201, 169, 110, 0.15),
+        0 0 0 10px rgba(201, 169, 110, 0.07),
+        0 12px 40px rgba(0, 0, 0, 0.7);
+}
+
+.slider ul {
+    display: flex;
+    padding: 0;
+    width: 500%; /* 100% × 5 fotos */
+    height: 100%;
+    animation: cambio 15s infinite alternate linear;
+}
+
+.slider li {
+    width: 20%; /* 100% / 5 fotos */
+    height: 100%;
+    list-style: none;
+}
+
+.slider img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+@keyframes cambio {
+    0%,  12% { margin-left:    0; }
+    16%, 32% { margin-left: -100%; }
+    36%, 52% { margin-left: -200%; }
+    56%, 72% { margin-left: -300%; }
+    76%, 100% { margin-left: -400%; }
+}
+
+/* ============================================================
+   PRELOADER SPINNER
+   ============================================================ */
+.loader {
+    border: 6px solid rgba(201, 169, 110, 0.15);
+    border-top: 6px solid #c9a96e;
+    border-radius: 50%;
+    width: 64px;
+    height: 64px;
+    animation: spin 1.5s linear infinite;
+}
+
+@keyframes spin {
+    0%   { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   UTILIDADES GLOBALES
+   ============================================================ */
+span {
+    font-weight: bold;
+}
+
+h2 {
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.text-with-shadow span,
+.text-with-shadow {
+    text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.9);
+}
+
+[data-aos].animate-pulse {
+    animation: pulse-effect 3s ease-in-out infinite;
+}
+
+@keyframes pulse-effect {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.06); }
+    100% { transform: scale(1); }
+}

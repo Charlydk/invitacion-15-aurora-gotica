@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Allegra</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@300;400;600&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="./custom.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'gothic':  ['UnifrakturMaguntia', 'cursive'],
+                        'cinzel':  ['Cinzel', 'serif'],
+                        'dm-sans': ['DM Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        'gothic-dark': '#0d1109',
+                        'gothic-mid':  '#1a2412',
+                        'parchment':   '#f0e6d3',
+                        'aged-gold':   '#c9a96e',
+                        'deep-rose':   '#6b2030',
+                        'mist':        '#a8b8a0',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-dm-sans text-parchment bg-gothic-dark tracking-wide min-h-screen antialiased">
+
+    <!-- PRELOADER -->
+    <div id="preloader" class="fixed inset-0 bg-gothic-dark z-[9999] flex justify-center items-center">
+        <div class="loader"></div>
+    </div>
+
+    <!-- SPLASH PAGE -->
+    <div id="splash">
+        <img src="./assets/img/baile.jpeg" class="splash-bg" alt="">
+        <div class="absolute inset-0 bg-black opacity-55"></div>
+        <div class="splash-content">
+            <p class="font-cinzel text-sm text-parchment/70 mb-8">🌹 Hay un sonido que forma parte de esta experiencia…</p>
+            <div class="flex justify-center gap-4 flex-wrap">
+                <button id="splashPlayBtn" class="splash-btn splash-btn-yes">Sí, con música</button>
+                <button id="splashNoBtn"   class="splash-btn splash-btn-no">Ingresar sin música</button>
+            </div>
+        </div>
+    </div>
+
+    <button id="musicToggleButton" aria-label="Reproducir o pausar música">
+        <i class="fas fa-music"></i>
+    </button>
+    <audio id="music" loop preload="auto">
+        <source src="./assets/audio/cancion.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="max-w-screen-xl mx-auto shadow-2xl overflow-hidden">
+
+        <!-- PORTADA -->
+        <section id="portada" class="relative h-screen flex flex-col items-center justify-center text-center text-parchment overflow-hidden">
+            <img src="./assets/img/baile.jpeg" alt="portada" class="portada-bg absolute inset-0 w-full h-full object-cover object-center">
+            <div class="magic-light-overlay absolute inset-0"></div>
+            <div class="absolute inset-0 bg-black opacity-30"></div>
+            <canvas id="portadaWaterCanvas"></canvas>
+            <canvas id="portadaParticlesCanvas"></canvas>
+            <div class="vignette-overlay absolute inset-0"></div>
+
+            <div class="relative z-10 p-8">
+
+                <h1 class="font-gothic text-9xl sm:text-[10rem] md:text-[12rem] leading-none mb-2 drop-shadow-lg" data-aos="zoom-in" data-aos-duration="2500">Allegra</h1>
+                <p class="font-cinzel text-aged-gold/60 tracking-widest text-lg my-4" data-aos="fade-in" data-aos-delay="1000" data-aos-duration="1800">⸻ ✦ ⸻</p>
+                <p class="font-cinzel text-xl sm:text-2xl tracking-[0.2em]" data-aos="fade-up" data-aos-delay="1600" data-aos-duration="1800">My magic moment</p>
+                <p class="font-cinzel mt-6 text-lg sm:text-xl font-light text-mist" data-aos="fade-left" data-aos-delay="2200" data-aos-duration="1800">Con todo mi cariño te invito a compartir este día tan especial.</p>
+            </div>
+
+            <div class="absolute bottom-8 z-10 flex flex-col items-center text-parchment/50 font-cinzel text-xs tracking-widest">
+                <p>DESPLAZAR</p>
+                <i class="fas fa-chevron-down text-xl mt-2 animate-bounce-scroll"></i>
+            </div>
+        </section>
+
+        <!-- FONDO PRINCIPAL CON FLORES -->
+        <div id="fondoSecciones" class="bg-gothic-dark bg-fixed bg-cover bg-center" style="background-image: url('./assets/img/para_fondo.jpeg');">
+            <canvas id="fondoCanvas" style="position:fixed;inset:0;width:100%;height:100%;z-index:200;pointer-events:none;"></canvas>
+
+            <!-- FIESTA -->
+            <section id="fiesta" class="relative py-20 px-6 bg-gothic-dark/85 text-parchment text-center">
+                <div class="max-w-2xl mx-auto">
+                    <p class="font-cinzel text-aged-gold tracking-widest text-xs mb-6" data-aos="fade-in">✦ ✦ ✦</p>
+                    <h2 class="font-gothic text-6xl sm:text-7xl text-aged-gold mb-12" data-aos="fade-up" data-aos-delay="200">La Fiesta</h2>
+
+                    <div class="space-y-6 font-cinzel" data-aos="fade-up" data-aos-delay="300">
+                        <div>
+                            <span class="text-aged-gold tracking-[0.3em] text-xs block mb-2">LUGAR</span>
+                            <p class="text-lg sm:text-xl font-light">Pasaje D' Andrea 3176</p>
+                            <p class="text-sm sm:text-base font-light text-mist">entre Corrientes y Marcos Paz altura 3100 SM Tuc.</p>
+                        </div>
+
+                        <p class="text-aged-gold/30 tracking-widest">──────────────</p>
+
+                        <div data-aos="fade-up" data-aos-delay="400">
+                            <span class="text-aged-gold tracking-[0.3em] text-xs block mb-2">FECHA</span>
+                            <p class="text-lg sm:text-xl font-light">15/06/2026</p>
+                        </div>
+
+                        <p class="text-aged-gold/30 tracking-widest">──────────────</p>
+
+                        <div data-aos="fade-up" data-aos-delay="500">
+                            <span class="text-aged-gold tracking-[0.3em] text-xs block mb-2">HORARIO</span>
+                            <p class="text-lg sm:text-xl font-light">14:00 a 20:00 hs</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-12" data-aos="zoom-in" data-aos-delay="600">
+                        <a href="https://maps.app.goo.gl/UDzQpuwYyc9hKtAY8" target="_blank" class="inline-block border border-aged-gold text-aged-gold hover:bg-aged-gold hover:text-gothic-dark font-cinzel py-3 px-10 rounded-full transition duration-300 transform hover:scale-105 tracking-widest text-xs">
+                            CÓMO LLEGAR
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COUNTDOWN -->
+            <section id="countdown" class="relative py-20 px-6 bg-black/65 text-parchment text-center">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="font-gothic text-5xl sm:text-6xl text-aged-gold mb-14" data-aos="fade-down" data-aos-duration="1000">El Gran Día</h2>
+
+                    <div class="flex flex-col md:flex-row justify-center items-center gap-6 md:gap-8">
+                        <div class="countdown-box" data-aos="fade-up" data-aos-delay="100">
+                            <p id="days" class="countdown-number"></p>
+                            <span class="countdown-label">Días</span>
+                        </div>
+                        <div class="countdown-box" data-aos="fade-up" data-aos-delay="200">
+                            <p id="hours" class="countdown-number"></p>
+                            <span class="countdown-label">Horas</span>
+                        </div>
+                        <div class="countdown-box" data-aos="fade-up" data-aos-delay="300">
+                            <p id="minutes" class="countdown-number"></p>
+                            <span class="countdown-label">Minutos</span>
+                        </div>
+                        <div class="countdown-box" data-aos="fade-up" data-aos-delay="400">
+                            <p id="sec" class="countdown-number"></p>
+                            <span class="countdown-label">Segundos</span>
+                        </div>
+                    </div>
+
+                    <p class="mt-12 font-cinzel text-sm sm:text-base text-mist max-w-xl mx-auto leading-relaxed" data-aos="fade-in" data-aos-delay="500">
+                        Con vos a mi lado, este momento será aún más especial. ¡Te espero!
+                    </p>
+                </div>
+            </section>
+
+            <!-- DRESS CODE -->
+            <section id="dress-code" class="relative py-20 px-6 bg-gothic-dark/85 text-parchment text-center">
+                <div class="max-w-2xl mx-auto">
+                    <p class="font-cinzel text-aged-gold tracking-widest text-xs mb-6" data-aos="fade-in">✦ ✦ ✦</p>
+                    <h2 class="font-gothic text-6xl sm:text-7xl text-aged-gold mb-8" data-aos="fade-up" data-aos-delay="200">Dress Code</h2>
+                    <p class="font-cinzel text-xl sm:text-2xl font-light tracking-[0.2em]" data-aos="fade-up" data-aos-delay="400">Elegante Sport</p>
+                </div>
+            </section>
+
+            <!-- GALERÍA -->
+            <section id="book" class="relative py-20 px-6 bg-black/65 text-parchment text-center">
+                <div class="max-w-3xl mx-auto">
+                    <h2 class="font-gothic text-6xl sm:text-7xl text-aged-gold mb-4" data-aos="fade-up" data-aos-duration="1000">Un Momento Único</h2>
+                    <p class="font-cinzel text-sm sm:text-base font-light text-mist mb-10" data-aos="fade-left" data-aos-delay="400">Entre luces, risas y sueños, este día se convierte en recuerdo. Y vos sos parte de él.</p>
+
+                    <div class="slider" data-aos="fade-up" data-aos-delay="700">
+                        <ul>
+                            <li><img src="./assets/img/foto1.jpeg" alt="foto 1"></li>
+                            <li><img src="./assets/img/foto2.jpeg" alt="foto 2"></li>
+                            <li><img src="./assets/img/foto3.jpeg" alt="foto 3"></li>
+                            <li><img src="./assets/img/foto4.jpeg" alt="foto 4"></li>
+                            <li><img src="./assets/img/foto5.jpeg" alt="foto 5"></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <section id="footer" class="relative py-16 px-6 bg-gothic-dark/95 text-parchment text-center">
+                <div class="max-w-2xl mx-auto">
+                    <p class="font-cinzel text-aged-gold tracking-widest text-xs mb-6" data-aos="fade-in">✦ ✦ ✦</p>
+                    <h2 class="font-gothic text-6xl sm:text-7xl mb-4" data-aos="fade-up">¡Gracias!</h2>
+                    <p class="font-cinzel text-lg font-light text-mist">Allegra</p>
+                    <p class="font-cinzel text-xs tracking-widest text-parchment/30 mt-8">© 2026 — TODOS LOS DERECHOS RESERVADOS</p>
+                    <p class="font-cinzel text-xs text-parchment/25 mt-4">
+                        Desarrollo web por Fabian Bernardino:
+                        <a href="https://wa.me/5493813852485" target="_blank" class="hover:text-parchment/50 transition">
+                            <br><i class="fab fa-whatsapp ml-1"></i> Contactar al desarrollador
+                        </a>
+                    </p>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            startEvent: 'experienceStart',
+            duration: 1400,
+            once: true,
+            mirror: false,
+            offset: 80,
+            easing: 'ease-in-out',
+        });
+    </script>
+
+    <script src="./js/Preloader.js"></script>
+    <script src="./js/Countdown.js"></script>
+    <script src="./js/Music.js"></script>
+
+    <script>
+        console.log("%c¡Hola! 👋 Desarrollador curioso detectado. Si querés charlar: Fabian 3813852485 💻✨", "color: #c9a96e; font-size: 16px; font-weight: bold;");
+    </script>
+
+    <script>
+    (() => {
+        'use strict';
+        let t = 0;
+        const portada        = document.getElementById('portada');
+        const waterCanvas    = document.getElementById('portadaWaterCanvas');
+        const wCtx           = waterCanvas.getContext('2d');
+        const partCanvas     = document.getElementById('portadaParticlesCanvas');
+        const pCtx           = partCanvas.getContext('2d');
+        let particles        = [];
+        const PARTICLE_COUNT = 45;
+        const RIPPLES = [
+            { cx: 0.42, cy: 0.38, period: 4.0, offset: 0.0 },
+            { cx: 0.55, cy: 0.26, period: 5.5, offset: 2.1 },
+            { cx: 0.37, cy: 0.52, period: 3.8, offset: 3.7 },
+        ];
+
+        function resize() {
+            const W = portada.offsetWidth;
+            const H = portada.offsetHeight;
+            waterCanvas.width  = W;
+            waterCanvas.height = Math.round(H * 0.42);
+            partCanvas.width   = W;
+            partCanvas.height  = H;
+            initParticles();
+        }
+
+        function initParticles() {
+            const W = partCanvas.width;
+            const H = partCanvas.height;
+            particles = Array.from({ length: PARTICLE_COUNT }, () => ({
+                x:      Math.random() * W,
+                y:      Math.random() * H * 0.85 + H * 0.05,
+                vx:     (Math.random() - 0.5) * 0.45,
+                vy:     -(Math.random() * 0.65 + 0.22),
+                r:      Math.random() * 1.6 + 0.7,
+                phase:  Math.random() * Math.PI * 2,
+                speed:  Math.random() * 0.028 + 0.018,
+                hue:    Math.random() * 45 + 82,
+                baseOp: Math.random() * 0.45 + 0.3,
+            }));
+        }
+
+        function drawParticles() {
+            const W = partCanvas.width;
+            const H = partCanvas.height;
+            pCtx.clearRect(0, 0, W, H);
+            for (const p of particles) {
+                p.x     += p.vx + Math.sin(p.phase + t * p.speed * 0.7) * 0.22;
+                p.y     += p.vy;
+                p.phase += p.speed;
+                if (p.y < -12) { p.y = H + 6; p.x = Math.random() * W; }
+                if (p.x < -12) p.x = W + 6;
+                if (p.x > W + 12) p.x = -6;
+                const op = p.baseOp * (0.45 + 0.55 * Math.sin(p.phase * 2.4));
+                const g = pCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5.5);
+                g.addColorStop(0,   `hsla(${p.hue}, 90%, 72%, ${op})`);
+                g.addColorStop(0.4, `hsla(${p.hue}, 80%, 58%, ${op * 0.35})`);
+                g.addColorStop(1,   `hsla(${p.hue}, 70%, 45%, 0)`);
+                pCtx.beginPath();
+                pCtx.arc(p.x, p.y, p.r * 5.5, 0, Math.PI * 2);
+                pCtx.fillStyle = g;
+                pCtx.fill();
+                pCtx.beginPath();
+                pCtx.arc(p.x, p.y, p.r * 0.55, 0, Math.PI * 2);
+                pCtx.fillStyle = `hsla(${p.hue + 18}, 100%, 92%, ${op * 0.88})`;
+                pCtx.fill();
+            }
+        }
+
+        function drawWater() {
+            const W = waterCanvas.width;
+            const H = waterCanvas.height;
+            wCtx.clearRect(0, 0, W, H);
+            const bg = wCtx.createLinearGradient(0, 0, 0, H);
+            bg.addColorStop(0,   'rgba(8, 28, 18, 0)');
+            bg.addColorStop(0.5, 'rgba(10, 38, 28, 0.22)');
+            bg.addColorStop(1,   'rgba(4, 18, 12, 0.52)');
+            wCtx.fillStyle = bg;
+            wCtx.fillRect(0, 0, W, H);
+            for (let i = 0; i < 18; i++) {
+                const lineY = H * 0.08 + (i / 18) * H * 0.86;
+                const amp   = 1.4 + (i / 18) * 3.2;
+                const freq  = 0.0075 + i * 0.0009;
+                const spd   = 0.75 + i * 0.09;
+                const alpha = 0.045 - (i / 18) * 0.028;
+                wCtx.beginPath();
+                for (let x = 0; x <= W; x += 2) {
+                    const y = lineY
+                        + Math.sin(x * freq + t * spd) * amp
+                        + Math.sin(x * freq * 1.65 + t * spd * 0.55 + i * 0.8) * (amp * 0.38);
+                    x === 0 ? wCtx.moveTo(x, y) : wCtx.lineTo(x, y);
+                }
+                wCtx.strokeStyle = `rgba(175, 228, 205, ${alpha})`;
+                wCtx.lineWidth   = 1;
+                wCtx.stroke();
+            }
+            for (const rp of RIPPLES) {
+                const phase  = ((t * 0.5 + rp.offset) % rp.period) / rp.period;
+                const radius = phase * Math.min(W, H) * 0.38;
+                const alpha  = (1 - phase) * 0.11;
+                if (alpha < 0.005) continue;
+                wCtx.beginPath();
+                wCtx.ellipse(rp.cx * W, rp.cy * H, radius, radius * 0.32, 0, 0, Math.PI * 2);
+                wCtx.strokeStyle = `rgba(155, 215, 185, ${alpha})`;
+                wCtx.lineWidth   = 1.2;
+                wCtx.stroke();
+            }
+            const sX = W * (0.38 + 0.09 * Math.sin(t * 0.28));
+            const sg = wCtx.createRadialGradient(sX, H * 0.18, 0, sX, H * 0.18, W * 0.24);
+            sg.addColorStop(0, `rgba(195, 252, 218, ${0.055 + 0.038 * Math.sin(t * 0.65)})`);
+            sg.addColorStop(1, 'rgba(195, 252, 218, 0)');
+            wCtx.fillStyle = sg;
+            wCtx.fillRect(0, 0, W, H);
+        }
+
+        let experienceStarted = false;
+        window.addEventListener('experienceStart', () => { experienceStarted = true; });
+
+        function loop() {
+            if (experienceStarted) {
+                t += 0.028;
+                drawWater();
+                drawParticles();
+            }
+            requestAnimationFrame(loop);
+        }
+
+        window.addEventListener('resize', () => { resize(); });
+        resize();
+        loop();
+    })();
+    </script>
+
+    <script>
+    /* ── Luciérnagas sobre el fondo de rosas ───────────────── */
+    (() => {
+        'use strict';
+        let tf = 0;
+        const canvas = document.getElementById('fondoCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width  = window.innerWidth;
+            canvas.height = window.innerHeight;
+            init();
+        }
+
+        function init() {
+            const W = canvas.width, H = canvas.height;
+            particles = Array.from({ length: 35 }, () => ({
+                x:      Math.random() * W,
+                y:      Math.random() * H,
+                vx:     (Math.random() - 0.5) * 0.35,
+                vy:     -(Math.random() * 0.5 + 0.15),
+                r:      Math.random() * 1.4 + 0.6,
+                phase:  Math.random() * Math.PI * 2,
+                speed:  Math.random() * 0.025 + 0.015,
+                hue:    Math.random() * 45 + 82,
+                baseOp: Math.random() * 0.35 + 0.2,
+            }));
+        }
+
+        let fondoStarted = false;
+        window.addEventListener('experienceStart', () => { fondoStarted = true; });
+
+        function draw() {
+            if (!fondoStarted) { requestAnimationFrame(draw); return; }
+            const W = canvas.width, H = canvas.height;
+            ctx.clearRect(0, 0, W, H);
+            for (const p of particles) {
+                p.x += p.vx + Math.sin(p.phase + tf * p.speed * 0.7) * 0.2;
+                p.y += p.vy;
+                p.phase += p.speed;
+                if (p.y < -10) { p.y = H + 5; p.x = Math.random() * W; }
+                if (p.x < -10) p.x = W + 5;
+                if (p.x > W + 10) p.x = -5;
+                const op = p.baseOp * (0.4 + 0.6 * Math.sin(p.phase * 2.4));
+                const g  = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
+                g.addColorStop(0,   `hsla(${p.hue}, 88%, 70%, ${op})`);
+                g.addColorStop(0.4, `hsla(${p.hue}, 78%, 55%, ${op * 0.3})`);
+                g.addColorStop(1,   'transparent');
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r * 5, 0, Math.PI * 2);
+                ctx.fillStyle = g;
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r * 0.5, 0, Math.PI * 2);
+                ctx.fillStyle = `hsla(${p.hue + 18}, 100%, 90%, ${op * 0.85})`;
+                ctx.fill();
+            }
+            tf += 0.028;
+            requestAnimationFrame(draw);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+        draw();
+    })();
+    </script>
+
+</body>
+</html>
